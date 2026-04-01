@@ -10,6 +10,7 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useNavigation } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import { Ionicons } from '@expo/vector-icons';
 import { Colors, FontSize, FontWeight, Radius, Spacing } from '../../../constants';
 import { MOCK_CAMPAIGNS, Campaign } from '../data/mockData';
 import { HomeStackParamList } from '../../../types/navigation';
@@ -30,7 +31,7 @@ export default function CampaignsScreen() {
           <Text style={styles.tagText}>{item.tag}</Text>
         </View>
       )}
-      <Text style={styles.emoji}>🎁</Text>
+      <Ionicons name="gift-outline" size={36} color={Colors.surface} style={{ marginBottom: Spacing.sm }} />
       <Text style={styles.title}>{item.title}</Text>
       <Text style={styles.subtitle} numberOfLines={3}>{item.subtitle}</Text>
       <View style={styles.cta}>
@@ -74,7 +75,6 @@ const styles = StyleSheet.create({
     fontWeight: FontWeight.semiBold,
     color: Colors.surface,
   },
-  emoji: { fontSize: 36, marginBottom: Spacing.sm },
   title: {
     fontSize: FontSize.xl,
     fontWeight: FontWeight.bold,

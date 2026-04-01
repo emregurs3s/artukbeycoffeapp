@@ -57,7 +57,7 @@ export default function HomeScreen() {
   const renderPartner = ({ item }: ListRenderItemInfo<Partner>) => (
     <TouchableOpacity style={styles.partnerItem} activeOpacity={0.8}>
       <View style={[styles.partnerCircle, { backgroundColor: item.color + '22' }]}>
-        <Text style={styles.partnerEmoji}>{item.emoji}</Text>
+        <Ionicons name={item.icon as React.ComponentProps<typeof Ionicons>['name']} size={26} color={item.color} />
       </View>
       <Text style={styles.partnerName} numberOfLines={1}>
         {item.name}
@@ -276,7 +276,6 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     marginBottom: Spacing.xs,
   },
-  partnerEmoji: { fontSize: 26 },
   partnerName: {
     fontSize: FontSize.xs,
     color: Colors.textSecondary,

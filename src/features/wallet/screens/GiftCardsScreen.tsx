@@ -8,6 +8,7 @@ import {
   Alert,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { Ionicons } from '@expo/vector-icons';
 import { Colors, FontSize, FontWeight, Radius, Spacing } from '../../../constants';
 
 const AMOUNTS = [50, 100, 150, 200, 300, 500];
@@ -73,7 +74,7 @@ export default function GiftCardsScreen() {
         renderItem={({ item }) => (
           <View style={styles.card}>
             <View style={styles.cardTop}>
-              <Text style={styles.cardEmoji}>🎁</Text>
+              <Ionicons name="gift-outline" size={32} color={Colors.primary} />
               <View>
                 <Text style={styles.cardCode}>{item.code}</Text>
                 <Text style={styles.cardExpiry}>Expires {item.expiryDate}</Text>
@@ -153,7 +154,6 @@ const styles = StyleSheet.create({
     elevation: 2,
   },
   cardTop: { flexDirection: 'row', alignItems: 'center', gap: Spacing.md, marginBottom: Spacing.md },
-  cardEmoji: { fontSize: 32 },
   cardCode: { fontSize: FontSize.md, fontWeight: FontWeight.bold, color: Colors.text, letterSpacing: 1 },
   cardExpiry: { fontSize: FontSize.xs, color: Colors.textMuted, marginTop: 2 },
   balanceRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: Spacing.sm },

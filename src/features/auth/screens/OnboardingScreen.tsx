@@ -11,6 +11,7 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { RootStackParamList } from '../../../types/navigation';
+import { Ionicons } from '@expo/vector-icons';
 import { Colors, Spacing, FontSize, FontWeight, Radius } from '../../../constants';
 import { secureStorage } from '../../../utils/secureStorage';
 
@@ -20,7 +21,7 @@ interface Slide {
   id: string;
   title: string;
   description: string;
-  emoji: string;
+  icon: React.ComponentProps<typeof Ionicons>['name'];
 }
 
 const SLIDES: Slide[] = [
@@ -29,21 +30,21 @@ const SLIDES: Slide[] = [
     title: 'Gift Drink',
     description:
       'You can collect LabCoins with every purchase and redeem them for a free 12 oz beverage.',
-    emoji: '🏪',
+    icon: 'gift-outline',
   },
   {
     id: '2',
     title: 'Scan QR',
     description:
       'You can add balance to your mobile wallet, pay with your saved credit card, or claim your complimentary drink.',
-    emoji: '📱',
+    icon: 'qr-code-outline',
   },
   {
     id: '3',
     title: 'Place Order',
     description:
       'With Pick-Up or Send to Me options, you can place and pay for your order via the app without going to the store.',
-    emoji: '🛵',
+    icon: 'bicycle-outline',
   },
 ];
 
@@ -69,7 +70,7 @@ export default function OnboardingScreen({ navigation }: Props) {
   const renderItem = ({ item }: ListRenderItemInfo<Slide>) => (
     <View style={styles.slide}>
       <View style={styles.illustrationWrapper}>
-        <Text style={styles.illustrationEmoji}>{item.emoji}</Text>
+        <Ionicons name={item.icon} size={120} color={Colors.primary} />
       </View>
       <View style={styles.card}>
         <Text style={styles.title}>{item.title}</Text>
@@ -122,9 +123,6 @@ const styles = StyleSheet.create({
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
-  },
-  illustrationEmoji: {
-    fontSize: 120,
   },
   card: {
     backgroundColor: Colors.surface,

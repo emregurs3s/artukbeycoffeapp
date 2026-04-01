@@ -68,7 +68,7 @@ export default function WorkshopDetailScreen({ route, navigation }: Props) {
         <View style={styles.includesCard}>
           {w.includes.map((item) => (
             <View key={item} style={styles.includeRow}>
-              <Text style={styles.checkmark}>✓</Text>
+              <Ionicons name="checkmark-circle-outline" size={18} color={Colors.success} style={{ marginRight: Spacing.md }} />
               <Text style={styles.includeText}>{item}</Text>
             </View>
           ))}
@@ -131,7 +131,6 @@ const styles = StyleSheet.create({
     shadowColor: '#000', shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.06, shadowRadius: 8, elevation: 2,
   },
   includeRow: { flexDirection: 'row', alignItems: 'center', marginBottom: Spacing.sm },
-  checkmark: { fontSize: FontSize.lg, color: Colors.success, marginRight: Spacing.md, fontWeight: FontWeight.bold },
   includeText: { fontSize: FontSize.md, color: Colors.text },
   bottomBar: {
     position: 'absolute', bottom: 0, left: 0, right: 0,

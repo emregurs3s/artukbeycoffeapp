@@ -11,6 +11,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useNavigation } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { useAuthStore } from '../../../store/authStore';
+import { Ionicons } from '@expo/vector-icons';
 import { Colors, FontSize, FontWeight, Radius, Spacing } from '../../../constants';
 import { HomeStackParamList } from '../../../types/navigation';
 
@@ -52,14 +53,14 @@ export default function WalletScreen() {
           <Text style={styles.balanceLabel}>Wallet Balance</Text>
           <Text style={styles.balanceAmount}>{balance.toFixed(2)} TL</Text>
           <View style={styles.coinsRow}>
-            <Text style={styles.coinsText}>⭐ {labCoins} LabCoins</Text>
+            <Text style={styles.coinsText}>{labCoins} LabCoins</Text>
           </View>
           <View style={styles.cardActions}>
             <TouchableOpacity
               style={styles.cardAction}
               onPress={() => navigation.navigate('QRPayment')}
             >
-              <Text style={styles.cardActionEmoji}>📲</Text>
+              <Ionicons name="qr-code-outline" size={20} color={Colors.surface} style={{ marginBottom: 2 }} />
               <Text style={styles.cardActionLabel}>Pay QR</Text>
             </TouchableOpacity>
             <View style={styles.cardActionDivider} />
@@ -67,7 +68,7 @@ export default function WalletScreen() {
               style={styles.cardAction}
               onPress={() => navigation.navigate('CouponCodes')}
             >
-              <Text style={styles.cardActionEmoji}>🎟️</Text>
+              <Ionicons name="pricetag-outline" size={20} color={Colors.surface} style={{ marginBottom: 2 }} />
               <Text style={styles.cardActionLabel}>Coupons</Text>
             </TouchableOpacity>
             <View style={styles.cardActionDivider} />
@@ -75,7 +76,7 @@ export default function WalletScreen() {
               style={styles.cardAction}
               onPress={() => navigation.navigate('GiftCards')}
             >
-              <Text style={styles.cardActionEmoji}>🎁</Text>
+              <Ionicons name="gift-outline" size={20} color={Colors.surface} style={{ marginBottom: 2 }} />
               <Text style={styles.cardActionLabel}>Gift Cards</Text>
             </TouchableOpacity>
           </View>
@@ -162,7 +163,6 @@ const styles = StyleSheet.create({
     backgroundColor: 'rgba(255,255,255,0.2)',
     marginVertical: Spacing.sm,
   },
-  cardActionEmoji: { fontSize: 20, marginBottom: 2 },
   cardActionLabel: {
     fontSize: FontSize.xs,
     color: Colors.surface,

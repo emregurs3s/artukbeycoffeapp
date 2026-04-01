@@ -17,14 +17,13 @@ type Props = NativeStackScreenProps<ShopStackParamList, 'ProductDetail'>;
 
 const PRODUCTS: Record<string, {
   name: string; price: number; originalPrice?: number;
-  emoji: string; description: string; category: string;
+  description: string; category: string;
   specs: { label: string; value: string }[];
 }> = {
   '1': {
     name: 'Artukbey Kahvecisi Colombia',
     price: 299,
     originalPrice: 349,
-    emoji: '☕',
     category: 'Coffee Beans',
     description: 'Single-origin Colombian coffee with notes of caramel, red fruit, and milk chocolate. Medium roast, perfect for espresso and filter methods.',
     specs: [
@@ -128,7 +127,6 @@ const styles = StyleSheet.create({
     shadowRadius: 8,
     elevation: 2,
   },
-  heroEmoji: { fontSize: 80 },
   saleBadge: {
     position: 'absolute',
     top: Spacing.md,

@@ -7,6 +7,7 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useAuthStore } from '../../../store/authStore';
+import { Ionicons } from '@expo/vector-icons';
 import { Colors, FontSize, FontWeight, Radius, Spacing } from '../../../constants';
 
 const QR_MOCK = '█▀▀▀▀▀█ ▄ ▄▀█ █▀▀▀▀▀█\n█ ███ █ ▀▀▀▀  █ ███ █\n█ ▀▀▀ █ ██▀ ▀ █ ▀▀▀ █\n▀▀▀▀▀▀▀ █▄▀▄█ ▀▀▀▀▀▀▀\n▄▀▄▀▄▄▀ ▀█▀▄▄▀▄▀▄▀▄▀\n▀▀█▄▀▄▀ ▄█▀▄▄ ▀▄█▄▀▄\n█▀▀▀▀▀█ ▄▄█▀▄ ▀▄█▀▀▄\n█ ███ █ ██▀▄▀ ▄▄▄▀▄▄\n█ ▀▀▀ █ ▀▄▀█▄ ▀▄▀▄▀▄\n▀▀▀▀▀▀▀ ▀▀  ▀ ▀▀▀▀▀▀';
@@ -78,7 +79,7 @@ export default function QRPaymentScreen() {
 
         {/* Gift drink section */}
         <View style={styles.giftRow}>
-          <Text style={styles.giftEmoji}>🍹</Text>
+          <Ionicons name="cafe-outline" size={36} color={Colors.primary} style={{ marginRight: Spacing.md }} />
           <View style={styles.giftInfo}>
             <Text style={styles.giftTitle}>Gift Drink</Text>
             <Text style={styles.giftSub}>
@@ -214,7 +215,6 @@ const styles = StyleSheet.create({
     shadowRadius: 8,
     elevation: 2,
   },
-  giftEmoji: { fontSize: 36, marginRight: Spacing.md },
   giftInfo: { flex: 1 },
   giftTitle: {
     fontSize: FontSize.lg,

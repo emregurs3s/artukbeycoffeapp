@@ -11,6 +11,7 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useNavigation } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import { Ionicons } from '@expo/vector-icons';
 import { Colors, FontSize, FontWeight, Radius, Spacing } from '../../../constants';
 import { StoresStackParamList } from '../../../types/navigation';
 
@@ -86,7 +87,7 @@ export default function StoresScreen() {
     >
       <View style={styles.storeHeader}>
         <View style={styles.storeIconBox}>
-          <Text style={styles.storeIconEmoji}>☕</Text>
+          <Ionicons name="cafe-outline" size={20} color={Colors.primary} />
         </View>
         <View style={styles.storeMain}>
           <Text style={styles.storeName}>{item.name}</Text>
@@ -101,8 +102,14 @@ export default function StoresScreen() {
       </View>
 
       <View style={styles.storeMeta}>
-        <Text style={styles.storeMetaText}>📍 {item.distance}</Text>
-        <Text style={styles.storeMetaText}>⏰ {item.hours}</Text>
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
+          <Ionicons name="location-outline" size={13} color={Colors.textSecondary} />
+          <Text style={styles.storeMetaText}>{item.distance}</Text>
+        </View>
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
+          <Ionicons name="time-outline" size={13} color={Colors.textSecondary} />
+          <Text style={styles.storeMetaText}>{item.hours}</Text>
+        </View>
       </View>
 
       <View style={styles.serviceRow}>
@@ -120,7 +127,7 @@ export default function StoresScreen() {
       {/* Search + Toggle */}
       <View style={styles.topBar}>
         <View style={styles.searchBox}>
-          <Text style={styles.searchIcon}>🔍</Text>
+          <Ionicons name="search-outline" size={16} color={Colors.textMuted} style={{ marginRight: Spacing.xs }} />
           <TextInput
             style={styles.searchInput}
             placeholder="Search stores or districts..."
@@ -134,20 +141,20 @@ export default function StoresScreen() {
             style={[styles.viewBtn, viewMode === 'list' && styles.viewBtnActive]}
             onPress={() => setViewMode('list')}
           >
-            <Text style={[styles.viewBtnText, viewMode === 'list' && styles.viewBtnTextActive]}>☰</Text>
+            <Ionicons name="list-outline" size={18} color={viewMode === 'list' ? Colors.surface : Colors.textSecondary} />
           </TouchableOpacity>
           <TouchableOpacity
             style={[styles.viewBtn, viewMode === 'map' && styles.viewBtnActive]}
             onPress={() => setViewMode('map')}
           >
-            <Text style={[styles.viewBtnText, viewMode === 'map' && styles.viewBtnTextActive]}>🗺️</Text>
+            <Ionicons name="map-outline" size={18} color={viewMode === 'map' ? Colors.surface : Colors.textSecondary} />
           </TouchableOpacity>
         </View>
       </View>
 
       {viewMode === 'map' ? (
         <View style={styles.mapPlaceholder}>
-          <Text style={styles.mapEmoji}>🗺️</Text>
+          <Ionicons name="map-outline" size={64} color={Colors.textSecondary} style={{ marginBottom: Spacing.md }} />
           <Text style={styles.mapPlaceholderText}>Map view coming soon</Text>
           <Text style={styles.mapPlaceholderSub}>Integrate with react-native-maps</Text>
         </View>
@@ -187,7 +194,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: Spacing.md,
     paddingVertical: Spacing.sm,
   },
-  searchIcon: { fontSize: 16, marginRight: Spacing.xs },
   searchInput: {
     flex: 1,
     fontSize: FontSize.sm,
@@ -204,8 +210,6 @@ const styles = StyleSheet.create({
     paddingVertical: Spacing.sm,
   },
   viewBtnActive: { backgroundColor: Colors.primary },
-  viewBtnText: { fontSize: 16, color: Colors.textSecondary },
-  viewBtnTextActive: { color: Colors.surface },
 
   list: {
     padding: Spacing.lg,
@@ -236,7 +240,6 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     marginRight: Spacing.md,
   },
-  storeIconEmoji: { fontSize: 20 },
   storeMain: { flex: 1 },
   storeName: {
     fontSize: FontSize.md,
@@ -295,7 +298,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  mapEmoji: { fontSize: 64, marginBottom: Spacing.md },
   mapPlaceholderText: {
     fontSize: FontSize.lg,
     fontWeight: FontWeight.bold,

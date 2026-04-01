@@ -10,6 +10,7 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { StoresStackParamList } from '../../../types/navigation';
+import { Ionicons } from '@expo/vector-icons';
 import { Colors, FontSize, FontWeight, Radius, Spacing } from '../../../constants';
 
 type Props = NativeStackScreenProps<StoresStackParamList, 'StoreDetail'>;
@@ -17,7 +18,7 @@ type Props = NativeStackScreenProps<StoresStackParamList, 'StoreDetail'>;
 const STORE_DATA: Record<string, {
   name: string; address: string; hours: string;
   phone: string; isOpen: boolean; services: string[];
-  menuHighlights: { name: string; price: string; emoji: string }[];
+  menuHighlights: { name: string; price: string }[];
 }> = {
   '1': {
     name: 'Artukbey Kahvecisi Şişli',
@@ -27,10 +28,10 @@ const STORE_DATA: Record<string, {
     isOpen: true,
     services: ['Dine-in', 'Take Away', 'Wi-Fi', 'Card Payment'],
     menuHighlights: [
-      { name: 'Espresso', price: '45 TL', emoji: '☕' },
-      { name: 'Flat White', price: '55 TL', emoji: '☕' },
-      { name: 'Cold Brew', price: '65 TL', emoji: '🥤' },
-      { name: 'Croissant', price: '35 TL', emoji: '🥐' },
+      { name: 'Espresso', price: '45 TL' },
+      { name: 'Flat White', price: '55 TL' },
+      { name: 'Cold Brew', price: '65 TL' },
+      { name: 'Croissant', price: '35 TL' },
     ],
   },
 };
@@ -45,7 +46,7 @@ export default function StoreDetailScreen({ route, navigation }: Props) {
         <TouchableOpacity style={styles.backBtn} onPress={() => navigation.goBack()}>
           <Text style={styles.backText}>←</Text>
         </TouchableOpacity>
-        <Text style={styles.heroEmoji}>☕</Text>
+        <Ionicons name="cafe-outline" size={52} color={Colors.surface} style={{ marginBottom: Spacing.sm }} />
         <Text style={styles.heroName}>{store.name}</Text>
         <View style={styles.statusRow}>
           <View style={[styles.statusDot, { backgroundColor: store.isOpen ? Colors.success : Colors.error }]} />
@@ -59,15 +60,15 @@ export default function StoreDetailScreen({ route, navigation }: Props) {
         {/* Info card */}
         <View style={styles.infoCard}>
           <View style={styles.infoRow}>
-            <Text style={styles.infoEmoji}>📍</Text>
+            <Ionicons name="location-outline" size={18} color={Colors.primary} style={styles.infoIcon} />
             <Text style={styles.infoText}>{store.address}</Text>
           </View>
           <View style={styles.infoRow}>
-            <Text style={styles.infoEmoji}>⏰</Text>
+            <Ionicons name="time-outline" size={18} color={Colors.primary} style={styles.infoIcon} />
             <Text style={styles.infoText}>{store.hours}</Text>
           </View>
           <View style={styles.infoRow}>
-            <Text style={styles.infoEmoji}>📞</Text>
+            <Ionicons name="call-outline" size={18} color={Colors.primary} style={styles.infoIcon} />
             <TouchableOpacity onPress={() => Alert.alert('Call', store.phone)}>
               <Text style={[styles.infoText, { color: Colors.primary }]}>{store.phone}</Text>
             </TouchableOpacity>
@@ -92,7 +93,7 @@ export default function StoreDetailScreen({ route, navigation }: Props) {
               key={item.name}
               style={[styles.menuRow, i < store.menuHighlights.length - 1 && styles.menuBorder]}
             >
-              <Text style={styles.menuEmoji}>{item.emoji}</Text>
+              <Ionicons name="cafe-outline" size={20} color={Colors.textSecondary} style={{ marginRight: Spacing.md }} />
               <Text style={styles.menuName}>{item.name}</Text>
               <Text style={styles.menuPrice}>{item.price}</Text>
             </View>
@@ -132,7 +133,6 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   backText: { fontSize: FontSize.xl, color: Colors.surface, fontWeight: FontWeight.bold },
-  heroEmoji: { fontSize: 52, marginBottom: Spacing.sm },
   heroName: { fontSize: FontSize.xl, fontWeight: FontWeight.bold, color: Colors.surface },
   statusRow: { flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: Spacing.xs },
   statusDot: { width: 7, height: 7, borderRadius: 4 },
@@ -151,7 +151,7 @@ const styles = StyleSheet.create({
     elevation: 2,
   },
   infoRow: { flexDirection: 'row', alignItems: 'center', marginBottom: Spacing.sm },
-  infoEmoji: { fontSize: 18, marginRight: Spacing.sm, width: 24 },
+  infoIcon: { marginRight: Spacing.sm, width: 24 },
   infoText: { fontSize: FontSize.md, color: Colors.text, flex: 1 },
 
   sectionTitle: {
@@ -189,7 +189,6 @@ const styles = StyleSheet.create({
     paddingVertical: Spacing.md,
   },
   menuBorder: { borderBottomWidth: 1, borderBottomColor: Colors.border },
-  menuEmoji: { fontSize: 20, marginRight: Spacing.md },
   menuName: { flex: 1, fontSize: FontSize.md, color: Colors.text, fontWeight: FontWeight.medium },
   menuPrice: { fontSize: FontSize.md, fontWeight: FontWeight.bold, color: Colors.primary },
 

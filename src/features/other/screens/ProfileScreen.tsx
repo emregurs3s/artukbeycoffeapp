@@ -9,6 +9,7 @@ import {
   Alert,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { Ionicons } from '@expo/vector-icons';
 import { Colors, FontSize, FontWeight, Radius, Spacing } from '../../../constants';
 
 export default function ProfileScreen() {
@@ -63,7 +64,7 @@ export default function ProfileScreen() {
             style={styles.menuRow}
             onPress={() => Alert.alert('Password', 'Change password flow coming soon')}
           >
-            <Text style={styles.menuIcon}>🔒</Text>
+            <Ionicons name="lock-closed-outline" size={18} color={Colors.textSecondary} style={styles.menuIcon} />
             <Text style={styles.menuText}>Change Password</Text>
             <Text style={styles.menuArrow}>›</Text>
           </TouchableOpacity>
@@ -72,7 +73,7 @@ export default function ProfileScreen() {
             style={styles.menuRow}
             onPress={() => Alert.alert('Notifications', 'Notification preferences coming soon')}
           >
-            <Text style={styles.menuIcon}>🔔</Text>
+            <Ionicons name="notifications-outline" size={18} color={Colors.textSecondary} style={styles.menuIcon} />
             <Text style={styles.menuText}>Notification Preferences</Text>
             <Text style={styles.menuArrow}>›</Text>
           </TouchableOpacity>
@@ -134,7 +135,7 @@ const styles = StyleSheet.create({
   fieldInputReadonly: { borderBottomColor: Colors.border },
 
   menuRow: { flexDirection: 'row', alignItems: 'center', paddingVertical: Spacing.sm },
-  menuIcon: { fontSize: 18, marginRight: Spacing.md, width: 24 },
+  menuIcon: { marginRight: Spacing.md, width: 24 },
   menuText: { flex: 1, fontSize: FontSize.md, color: Colors.text },
   menuArrow: { fontSize: FontSize.xl, color: Colors.textMuted },
   divider: { height: 1, backgroundColor: Colors.border, marginVertical: Spacing.xs },

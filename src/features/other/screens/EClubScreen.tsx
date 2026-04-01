@@ -8,14 +8,15 @@ import {
   Alert,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { Ionicons } from '@expo/vector-icons';
 import { Colors, FontSize, FontWeight, Radius, Spacing } from '../../../constants';
 
-const BENEFITS = [
-  { emoji: '👑', title: 'Priority Access', desc: 'Early registration for workshops and events before anyone else' },
-  { emoji: '🎁', title: 'Exclusive Discounts', desc: '15% off all online store purchases + free shipping on every order' },
-  { emoji: '⭐', title: 'Double LabCoins', desc: 'Earn 2x LabCoins on every in-store purchase throughout the year' },
-  { emoji: '🍵', title: 'Monthly Gift', desc: 'Receive a curated coffee gift package every month at your door' },
-  { emoji: '🤝', title: 'Dedicated Support', desc: 'Direct access to your personal barista consultant via in-app chat' },
+const BENEFITS: { icon: React.ComponentProps<typeof Ionicons>['name']; title: string; desc: string }[] = [
+  { icon: 'star-outline', title: 'Priority Access', desc: 'Early registration for workshops and events before anyone else' },
+  { icon: 'pricetag-outline', title: 'Exclusive Discounts', desc: '15% off all online store purchases + free shipping on every order' },
+  { icon: 'gift-outline', title: 'Double LabCoins', desc: 'Earn 2x LabCoins on every in-store purchase throughout the year' },
+  { icon: 'cafe-outline', title: 'Monthly Gift', desc: 'Receive a curated coffee gift package every month at your door' },
+  { icon: 'chatbubble-outline', title: 'Dedicated Support', desc: 'Direct access to your personal barista consultant via in-app chat' },
 ];
 
 const PLANS = [
@@ -39,7 +40,7 @@ export default function EClubScreen() {
         <Text style={styles.sectionTitle}>Member Benefits</Text>
         {BENEFITS.map((b) => (
           <View key={b.title} style={styles.benefitRow}>
-            <Text style={styles.benefitEmoji}>{b.emoji}</Text>
+            <Ionicons name={b.icon} size={26} color={Colors.primary} style={styles.benefitIcon} />
             <View style={styles.benefitInfo}>
               <Text style={styles.benefitTitle}>{b.title}</Text>
               <Text style={styles.benefitDesc}>{b.desc}</Text>
@@ -105,7 +106,7 @@ const styles = StyleSheet.create({
     padding: Spacing.md, marginBottom: Spacing.sm,
     shadowColor: '#000', shadowOffset: { width: 0, height: 1 }, shadowOpacity: 0.05, shadowRadius: 4, elevation: 1,
   },
-  benefitEmoji: { fontSize: 26, marginRight: Spacing.md, width: 34 },
+  benefitIcon: { marginRight: Spacing.md, width: 34 },
   benefitInfo: { flex: 1 },
   benefitTitle: { fontSize: FontSize.md, fontWeight: FontWeight.semiBold, color: Colors.text },
   benefitDesc: { fontSize: FontSize.sm, color: Colors.textSecondary, marginTop: 2, lineHeight: 20 },

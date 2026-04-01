@@ -9,6 +9,7 @@ import {
   Alert,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { Ionicons } from '@expo/vector-icons';
 import { Colors, FontSize, FontWeight, Radius, Spacing } from '../../../constants';
 
 const STORES = [
@@ -32,14 +33,14 @@ export default function EslabFinderScreen() {
     <SafeAreaView style={styles.safe}>
       {/* Map placeholder */}
       <View style={styles.mapPlaceholder}>
-        <Text style={styles.mapEmoji}>🗺️</Text>
+        <Ionicons name="map-outline" size={40} color={Colors.textSecondary} style={{ marginBottom: Spacing.xs }} />
         <Text style={styles.mapText}>Map View</Text>
         <Text style={styles.mapSub}>react-native-maps integration</Text>
       </View>
 
       {/* Search */}
       <View style={styles.searchBar}>
-        <Text style={styles.searchIcon}>🔍</Text>
+        <Ionicons name="search-outline" size={16} color={Colors.textMuted} style={{ marginRight: Spacing.sm }} />
         <TextInput
           style={styles.searchInput}
           placeholder="Search by name or district..."
@@ -62,7 +63,7 @@ export default function EslabFinderScreen() {
             activeOpacity={0.7}
           >
             <View style={styles.iconBox}>
-              <Text style={styles.iconEmoji}>☕</Text>
+              <Ionicons name="cafe-outline" size={20} color={Colors.primary} />
             </View>
             <View style={styles.info}>
               <Text style={styles.storeName}>{item.name}</Text>
@@ -87,7 +88,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  mapEmoji: { fontSize: 40, marginBottom: Spacing.xs },
   mapText: { fontSize: FontSize.lg, fontWeight: FontWeight.bold, color: Colors.textSecondary },
   mapSub: { fontSize: FontSize.xs, color: Colors.textMuted },
   searchBar: {
@@ -99,7 +99,6 @@ const styles = StyleSheet.create({
     borderBottomWidth: 1,
     borderBottomColor: Colors.border,
   },
-  searchIcon: { fontSize: 16, marginRight: Spacing.sm },
   searchInput: { flex: 1, fontSize: FontSize.md, color: Colors.text },
   list: { paddingBottom: Spacing.xxl },
   row: {
@@ -115,7 +114,6 @@ const styles = StyleSheet.create({
     alignItems: 'center', justifyContent: 'center',
     marginRight: Spacing.md,
   },
-  iconEmoji: { fontSize: 20 },
   info: { flex: 1 },
   storeName: { fontSize: FontSize.md, fontWeight: FontWeight.semiBold, color: Colors.text },
   storeHours: { fontSize: FontSize.sm, color: Colors.textSecondary, marginTop: 2 },

@@ -9,14 +9,13 @@ export interface Campaign {
 export interface Partner {
   id: string;
   name: string;
-  emoji: string;
+  icon: string;
   color: string;
 }
 
 export interface QuickAction {
   id: string;
   label: string;
-  emoji: string;
   route: string;
 }
 
@@ -28,16 +27,16 @@ export const MOCK_CAMPAIGNS: Campaign[] = [
 ];
 
 export const MOCK_PARTNERS: Partner[] = [
-  { id: '1', name: 'Artukbey', emoji: '☕', color: '#C0392B' },
-  { id: '2', name: 'Bakery', emoji: '🥐', color: '#E67E22' },
-  { id: '3', name: 'Roastery', emoji: '🫘', color: '#7F8C8D' },
-  { id: '4', name: 'Matcha', emoji: '🍵', color: '#27AE60' },
-  { id: '5', name: 'Cold Brew', emoji: '🧊', color: '#2980B9' },
+  { id: '1', name: 'Artukbey', icon: 'cafe-outline', color: '#C0392B' },
+  { id: '2', name: 'Bakery', icon: 'restaurant-outline', color: '#E67E22' },
+  { id: '3', name: 'Roastery', icon: 'flame-outline', color: '#7F8C8D' },
+  { id: '4', name: 'Matcha', icon: 'leaf-outline', color: '#27AE60' },
+  { id: '5', name: 'Cold Brew', icon: 'snow-outline', color: '#2980B9' },
 ];
 
 export const MOCK_QUICK_ACTIONS: QuickAction[] = [
-  { id: '1', label: 'Deposit TL', emoji: '💳', route: 'Wallet' },
-  { id: '2', label: 'Send Gift', emoji: '🎁', route: 'GiftCards' },
-  { id: '3', label: 'My QR', emoji: '📲', route: 'QRPayment' },
-  { id: '4', label: 'Coupons', emoji: '🎟️', route: 'CouponCodes' },
+  { id: '1', label: 'Deposit TL', route: 'Wallet' },
+  { id: '2', label: 'Send Gift', route: 'GiftCards' },
+  { id: '3', label: 'My QR', route: 'QRPayment' },
+  { id: '4', label: 'Coupons', route: 'CouponCodes' },
 ];

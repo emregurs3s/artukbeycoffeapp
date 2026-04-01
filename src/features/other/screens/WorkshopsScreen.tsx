@@ -10,6 +10,7 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useNavigation } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import { Ionicons } from '@expo/vector-icons';
 import { Colors, FontSize, FontWeight, Radius, Spacing } from '../../../constants';
 import { OtherStackParamList } from '../../../types/navigation';
 
@@ -23,15 +24,14 @@ interface Workshop {
   location: string;
   seats: number;
   price: string;
-  emoji: string;
   tag: string;
 }
 
 const WORKSHOPS: Workshop[] = [
-  { id: '1', title: 'Latte Art Basics', date: 'Apr 12, 2026', time: '14:00', location: 'Şişli Branch', seats: 8, price: '250 TL', emoji: '☕', tag: 'Beginner' },
-  { id: '2', title: 'Filter Coffee Masterclass', date: 'Apr 19, 2026', time: '11:00', location: 'Kadıköy Branch', seats: 12, price: '350 TL', emoji: '☕', tag: 'Intermediate' },
-  { id: '3', title: 'Espresso Pull & Tasting', date: 'Apr 26, 2026', time: '16:00', location: 'Beşiktaş Branch', seats: 6, price: '300 TL', emoji: '☕', tag: 'All Levels' },
-  { id: '4', title: 'Home Barista Series Vol.2', date: 'May 3, 2026', time: '13:00', location: 'Nişantaşı Branch', seats: 10, price: '400 TL', emoji: '🌱', tag: 'Advanced' },
+  { id: '1', title: 'Latte Art Basics', date: 'Apr 12, 2026', time: '14:00', location: 'Şişli Branch', seats: 8, price: '250 TL', tag: 'Beginner' },
+  { id: '2', title: 'Filter Coffee Masterclass', date: 'Apr 19, 2026', time: '11:00', location: 'Kadıköy Branch', seats: 12, price: '350 TL', tag: 'Intermediate' },
+  { id: '3', title: 'Espresso Pull & Tasting', date: 'Apr 26, 2026', time: '16:00', location: 'Beşiktaş Branch', seats: 6, price: '300 TL', tag: 'All Levels' },
+  { id: '4', title: 'Home Barista Series Vol.2', date: 'May 3, 2026', time: '13:00', location: 'Nişantaşı Branch', seats: 10, price: '400 TL', tag: 'Advanced' },
 ];
 
 const TAG_COLORS: Record<string, string> = {
@@ -56,7 +56,7 @@ export default function WorkshopsScreen() {
     >
       <View style={styles.cardHeader}>
         <View style={styles.emojiBox}>
-          <Text style={styles.emoji}>{item.emoji}</Text>
+          <Ionicons name="cafe-outline" size={22} color={Colors.primary} />
         </View>
         <View style={styles.headerInfo}>
           <Text style={styles.title}>{item.title}</Text>
@@ -67,9 +67,12 @@ export default function WorkshopsScreen() {
         <Text style={styles.price}>{item.price}</Text>
       </View>
       <View style={styles.metaRow}>
-        <Text style={styles.metaText}>📅 {item.date}</Text>
-        <Text style={styles.metaText}>⏰ {item.time}</Text>
-        <Text style={styles.metaText}>📍 {item.location}</Text>
+        <Ionicons name="calendar-outline" size={12} color={Colors.textSecondary} />
+        <Text style={styles.metaText}> {item.date}</Text>
+        <Ionicons name="time-outline" size={12} color={Colors.textSecondary} />
+        <Text style={styles.metaText}> {item.time}</Text>
+        <Ionicons name="location-outline" size={12} color={Colors.textSecondary} />
+        <Text style={styles.metaText}> {item.location}</Text>
       </View>
       <View style={styles.footer}>
         <Text style={styles.seats}>{item.seats} seats available</Text>
@@ -147,7 +150,6 @@ const styles = StyleSheet.create({
     alignItems: 'center', justifyContent: 'center',
     marginRight: Spacing.md,
   },
-  emoji: { fontSize: 22 },
   headerInfo: { flex: 1 },
   title: { fontSize: FontSize.md, fontWeight: FontWeight.bold, color: Colors.text, marginBottom: 4 },
   tagBadge: { alignSelf: 'flex-start', borderRadius: Radius.full, paddingHorizontal: Spacing.sm, paddingVertical: 2 },

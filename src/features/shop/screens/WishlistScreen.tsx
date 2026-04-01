@@ -73,7 +73,7 @@ export default function WishlistScreen() {
         <Text style={styles.addBtnText}>Add</Text>
       </TouchableOpacity>
       <TouchableOpacity style={styles.removeBtn} onPress={() => remove(item.id)}>
-        <Text style={styles.removeBtnText}>✕</Text>
+        <Ionicons name="close" size={16} color={Colors.textMuted} />
       </TouchableOpacity>
     </View>
   );
@@ -132,7 +132,6 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.background,
     alignItems: 'center', justifyContent: 'center',
   },
-  removeBtnText: { fontSize: FontSize.md, color: Colors.textMuted },
   empty: { flex: 1, alignItems: 'center', justifyContent: 'center' },
   emptyIconBox: { marginBottom: Spacing.md },
   emptyTitle: { fontSize: FontSize.xl, fontWeight: FontWeight.bold, color: Colors.text },
